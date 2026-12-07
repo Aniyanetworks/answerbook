@@ -121,6 +121,37 @@ export function BlogPostingJsonLd({
   );
 }
 
+export function ArticleJsonLd({
+  headline,
+  description,
+  path,
+}: {
+  headline: string;
+  description: string;
+  path: string;
+}) {
+  const url = `${siteConfig.url}${path}`;
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline,
+    description,
+    mainEntityOfPage: url,
+    publisher: {
+      "@type": "Organization",
+      name: siteConfig.brandName,
+      url: siteConfig.url,
+    },
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+    />
+  );
+}
+
 export function FAQPageJsonLd({
   items,
 }: {

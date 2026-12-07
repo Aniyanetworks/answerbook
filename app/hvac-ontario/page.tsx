@@ -7,6 +7,7 @@ import PricingCallout from "@/components/PricingCallout";
 import FAQAccordion from "@/components/FAQAccordion";
 import CTASection from "@/components/CTASection";
 import GetStartedSection from "@/components/GetStartedSection";
+import CaseStudyTeaser from "@/components/CaseStudyTeaser";
 import FormPopup from "@/components/FormPopup";
 import PageGlowBackground from "@/components/PageGlowBackground";
 import { FAQPageJsonLd, ServiceJsonLd } from "@/components/JsonLd";
@@ -227,6 +228,11 @@ export default function HvacPage() {
         ]}
         formId={siteConfig.ghl.formIds.hvac}
         formTitle="HVAC Get Started Form"
+      />
+
+      <CaseStudyTeaser
+        heading="Same missed-lead problem, different trade"
+        body="We ran this on a US painting and renovation company's unworked lead list and booked 14 estimates. HVAC shops have the same ignored leads after a quote or a missed call."
       />
 
       <CTASection

@@ -7,6 +7,7 @@ const staticRoutes = [
   "/hvac-ontario",
   "/appliance-repair-ontario",
   "/plumbing-ontario",
+  "/case-study/us-pro-paint",
   "/blog",
   "/privacy",
   "/terms",

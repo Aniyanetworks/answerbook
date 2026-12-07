@@ -7,6 +7,7 @@ import PricingCallout from "@/components/PricingCallout";
 import FAQAccordion from "@/components/FAQAccordion";
 import CTASection from "@/components/CTASection";
 import GetStartedSection from "@/components/GetStartedSection";
+import CaseStudyTeaser from "@/components/CaseStudyTeaser";
 import FormPopup from "@/components/FormPopup";
 import PageGlowBackground from "@/components/PageGlowBackground";
 import { FAQPageJsonLd, ServiceJsonLd } from "@/components/JsonLd";
@@ -219,6 +220,11 @@ export default function ApplianceRepairPage() {
         ]}
         formId={siteConfig.ghl.formIds.applianceRepair}
         formTitle="Appliance Repair Get Started Form"
+      />
+
+      <CaseStudyTeaser
+        heading="Unreturned requests cost every repair shop jobs"
+        body="Old quote requests and missed calls pile up in every trade. Here is what happened when we worked one US contractor's unworked lead list."
       />
 
       <CTASection

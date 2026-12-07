@@ -11,6 +11,7 @@ const niches = [
 
 const company = [
   { href: "/blog", label: "Blog" },
+  { href: "/case-study/us-pro-paint", label: "Case Study" },
   { href: "/privacy", label: "Privacy Policy" },
   { href: "/terms", label: "Terms of Service" },
 ];

@@ -7,6 +7,7 @@ import PricingCallout from "@/components/PricingCallout";
 import FAQAccordion from "@/components/FAQAccordion";
 import CTASection from "@/components/CTASection";
 import GetStartedSection from "@/components/GetStartedSection";
+import CaseStudyTeaser from "@/components/CaseStudyTeaser";
 import FormPopup from "@/components/FormPopup";
 import PageGlowBackground from "@/components/PageGlowBackground";
 import { FAQPageJsonLd, ServiceJsonLd } from "@/components/JsonLd";
@@ -216,6 +217,11 @@ export default function PlumbingPage() {
         ]}
         formId={siteConfig.ghl.formIds.plumbing}
         formTitle="Plumbing Get Started Form"
+      />
+
+      <CaseStudyTeaser
+        heading="The same problem shows up in plumbing"
+        body="Calls and quote requests nobody gets back to are a trades-wide problem. Here is what happened when we worked one US contractor's unworked lead list."
       />
 
       <CTASection

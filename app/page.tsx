@@ -9,6 +9,7 @@ import PricingCallout from "@/components/PricingCallout";
 import FAQAccordion from "@/components/FAQAccordion";
 import CTASection from "@/components/CTASection";
 import GetStartedSection from "@/components/GetStartedSection";
+import CaseStudyTeaser from "@/components/CaseStudyTeaser";
 import FormPopup from "@/components/FormPopup";
 import PageGlowBackground from "@/components/PageGlowBackground";
 // eslint-disable-next-line @typescript-eslint/no-unused-vars -- kept for when the "Built for your trade" section below is re-enabled
@@ -265,6 +266,11 @@ export default function HomePage() {
         ]}
         formId={siteConfig.ghl.formIds.home}
         formTitle="Get Started Form"
+      />
+
+      <CaseStudyTeaser
+        heading="Real numbers, not promises"
+        body="An AI voice agent worked a US painting company's unworked lead list: 1,000+ leads worked, 14 estimates booked. No revenue claims, just the real count."
       />
 
       <CTASection
