@@ -79,7 +79,7 @@ export default function Footer() {
 
           <div>
             <p className="text-sm font-semibold text-white">Contact</p>
-            {/* TODO: confirm final business phone, email, and address before launch. */}
+            {/* TODO: confirm final business phone and email before launch. */}
             <ul className="mt-2 space-y-1 text-base text-slate-400 sm:text-sm">
               <li>
                 <PhoneLink className="inline-block py-1.5 transition-colors hover:text-accent" />
@@ -87,7 +87,6 @@ export default function Footer() {
               <li>
                 <EmailLink className="inline-block break-all py-1.5 transition-colors hover:text-accent" />
               </li>
-              <li className="py-1.5">{siteConfig.contact.addressLine}</li>
             </ul>
           </div>
         </div>

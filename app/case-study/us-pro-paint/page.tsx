@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { ArticleJsonLd } from "@/components/JsonLd";
 import GetStartedSection from "@/components/GetStartedSection";
 import PageGlowBackground from "@/components/PageGlowBackground";
+import VideoEmbed from "@/components/VideoEmbed";
+import { getCaseStudy } from "@/lib/caseStudies";
 import { siteConfig } from "@/lib/config";
 
 const TITLE = "14 Estimates Booked From Unworked Leads: US Painting Case Study";
@@ -28,105 +31,62 @@ export const metadata: Metadata = {
   },
 };
 
-const projects = [
-  "Kitchen refinishing, Dorchester",
-  "Deck replacement, Sutton",
-  "Exterior painting, Brockton",
-  "Cabinet painting, Hull",
-  "Siding, Attleboro",
-  "Roof snow removal, Norwood",
-];
-
 export default function UsProPaintCaseStudyPage() {
+  const caseStudy = getCaseStudy("us-pro-paint");
+  if (!caseStudy) notFound();
+
   return (
     <>
       <PageGlowBackground />
-      <ArticleJsonLd headline="14 estimates booked from leads nobody was calling back" description={DESCRIPTION} path="/case-study/us-pro-paint" />
+      <ArticleJsonLd headline={caseStudy.title} description={DESCRIPTION} path="/case-study/us-pro-paint" />
 
       <section className="bg-grid-dark relative -mt-28 overflow-hidden">
         <article className="relative mx-auto max-w-3xl px-4 pb-20 pt-36 sm:px-6 sm:pt-44">
-          <h1 className="text-4xl font-bold tracking-tight text-white">
-            14 estimates booked from leads nobody was calling back
-          </h1>
-          <p className="mt-4 text-lg leading-relaxed text-slate-300">
-            How an AI voice agent worked an unworked lead list for a US
-            painting and renovation company, and what it did and did not
-            prove.
-          </p>
+          <h1 className="text-4xl font-bold tracking-tight text-white">{caseStudy.title}</h1>
+          <p className="mt-4 text-lg leading-relaxed text-slate-300">{caseStudy.subhead}</p>
+
+          <VideoEmbed url={caseStudy.videoUrl} title={caseStudy.videoTitle} className="mt-8" />
 
           <div className="mt-10 space-y-8 text-base leading-relaxed text-slate-300">
             <section>
               <h2 className="text-xl font-semibold text-white">The problem</h2>
-              <p className="mt-3">
-                US Pro Paint &amp; Renovation is a painting and renovation
-                contractor in Massachusetts. Like most trades businesses, it
-                had a list of leads nobody was working. It was busy season,
-                and follow-up on older leads kept slipping. That list was
-                full of people who had already asked for a quote, and then
-                nobody called back.
-              </p>
+              <p className="mt-3">{caseStudy.problem}</p>
             </section>
 
             <section>
               <h2 className="text-xl font-semibold text-white">What the agent did</h2>
-              <p className="mt-3">
-                We put an AI voice agent, Jessica, on that list. She called
-                evenings and weekends and kept following up, which is the
-                part a person rarely sustains alongside a full workload.
-                This is call recovery: reaching the people who already
-                raised their hand.
-              </p>
+              <p className="mt-3">{caseStudy.whatAgentDid.intro}</p>
               <ul className="mt-3 list-disc space-y-2 pl-5">
-                <li>1,000+ leads worked (1,061 received at least one call attempt)</li>
-                <li>5,400+ dial attempts logged</li>
+                {caseStudy.whatAgentDid.stats.map((stat) => (
+                  <li key={stat}>{stat}</li>
+                ))}
               </ul>
             </section>
 
             <section>
-              <h2 className="text-xl font-semibold text-white">The result: 14 booked estimates</h2>
-              <p className="mt-3">
-                14 confirmed estimate appointments, each with the
-                homeowner&rsquo;s name, address, project type, date/time and
-                email captured on the call. A few of the projects (town and
-                project type only):
-              </p>
+              <h2 className="text-xl font-semibold text-white">{caseStudy.result.heading}</h2>
+              <p className="mt-3">{caseStudy.result.intro}</p>
               <ul className="mt-3 list-disc space-y-2 pl-5">
-                {projects.map((project) => (
+                {caseStudy.result.projects.map((project) => (
                   <li key={project}>{project}</li>
                 ))}
               </ul>
-              <p className="mt-3">
-                That is 14 booked estimates from 1,061 leads, about 1.3%. We
-                think you should see the real ratio.
-              </p>
+              <p className="mt-3">{caseStudy.result.closing}</p>
             </section>
 
             <section>
               <h2 className="text-xl font-semibold text-white">What this does not show</h2>
-              <p className="mt-3">
-                These are booked estimates. We are not claiming closed jobs,
-                revenue or ROI, because the data doesn&rsquo;t show them. It
-                shows real appointments with real homeowners, recovered from
-                a list that was going nowhere.
-              </p>
+              <p className="mt-3">{caseStudy.whatThisDoesNotShow}</p>
             </section>
 
             <section>
               <h2 className="text-xl font-semibold text-white">If you run HVAC, plumbing or roofing</h2>
-              <p className="mt-3">
-                This client is a painting and renovation company, not HVAC.
-                The problem is the same missed-lead problem every trades
-                business has: old quote lists, missed calls, requests nobody
-                followed up on.
-              </p>
+              <p className="mt-3">{caseStudy.ifYouRunOtherTrades}</p>
             </section>
 
             <section>
               <h2 className="text-xl font-semibold text-white">See the proof</h2>
-              <p className="mt-3">
-                We&rsquo;ll show you the call log and play you the actual
-                recordings, with customer details removed.
-              </p>
+              <p className="mt-3">{caseStudy.seeProof}</p>
               <a
                 href="#get-started"
                 className="mt-6 inline-flex min-h-13 items-center justify-center rounded-full bg-accent px-7 py-3 text-base font-semibold text-accent-foreground shadow-lg shadow-accent/20 transition-colors hover:bg-accent-hover"

@@ -1,0 +1,78 @@
+"use client";
+
+import { useState } from "react";
+import { Reveal, RevealGroup, RevealItem } from "@/components/Reveal";
+import VideoEmbed from "@/components/VideoEmbed";
+import CaseStudyModal from "@/components/CaseStudyModal";
+import { caseStudies } from "@/lib/caseStudies";
+
+// Homepage "Proof" block — a video per case study plus a "Show details"
+// button that opens the full write-up in a modal (CaseStudyModal), rather
+// than an inline expand. Linked from the header nav ("/#proof").
+export default function ProofSection() {
+  const [openSlug, setOpenSlug] = useState<string | null>(null);
+  const activeCaseStudy = caseStudies.find((c) => c.slug === openSlug) ?? null;
+
+  return (
+    <section id="proof" className="bg-grid-dark px-4 py-20 sm:px-6">
+      <Reveal className="mx-auto max-w-2xl text-center">
+        <p className="text-sm font-semibold uppercase tracking-wide text-accent">Proof</p>
+        <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          Real numbers, not promises
+        </h2>
+        <p className="mt-4 text-lg text-slate-400">
+          See the actual call data behind what we build — no names, just the numbers.
+        </p>
+      </Reveal>
+
+      <RevealGroup className="mx-auto mt-10 grid max-w-5xl grid-cols-1 gap-8 sm:mt-14 md:grid-cols-2">
+        {caseStudies.map((cs, i) => (
+          <RevealItem key={cs.slug}>
+            <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/5 backdrop-blur-xl">
+              <VideoEmbed url={cs.videoUrl} title={cs.videoTitle} />
+              <div className="flex flex-1 flex-col p-6 sm:p-7">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-xs font-semibold text-accent">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  {cs.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] font-medium uppercase tracking-wide text-slate-400"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                <h3 className="mt-3 text-lg font-semibold text-white">{cs.title}</h3>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-400">{cs.subhead}</p>
+                <button
+                  type="button"
+                  onClick={() => setOpenSlug(cs.slug)}
+                  className="mt-5 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-accent transition-colors hover:text-white"
+                >
+                  Show details
+                  <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path
+                      fillRule="evenodd"
+                      d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                      clipRule="evenodd"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </RevealItem>
+        ))}
+      </RevealGroup>
+
+      {activeCaseStudy && (
+        <CaseStudyModal
+          caseStudy={activeCaseStudy}
+          open={!!openSlug}
+          onClose={() => setOpenSlug(null)}
+        />
+      )}
+    </section>
+  );
+}

@@ -7,6 +7,7 @@ import MobileNav from "@/components/MobileNav";
 
 const navLinks = [
   { href: "/", label: "Home" },
+  { href: "/#proof", label: "Proof" },
   { href: "/blog", label: "Blog" },
 ];
 
