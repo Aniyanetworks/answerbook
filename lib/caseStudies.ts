@@ -7,6 +7,11 @@ export interface CaseStudy {
   tags: string[];
   title: string;
   subhead: string;
+  // Falls back to title/subhead when omitted — set these when the on-page
+  // H1/subhead don't make a great <title>/meta description on their own
+  // (see app/case-study/[slug]/page.tsx).
+  seoTitle?: string;
+  seoDescription?: string;
   // Any YouTube link (watch/youtu.be/shorts), Google Drive share link
   // (.../file/d/<id>/...), or direct video file URL — see VideoEmbed.
   videoUrl: string;
@@ -39,6 +44,9 @@ export const caseStudies: CaseStudy[] = [
     title: "14 estimates booked from leads nobody was calling back",
     subhead:
       "How an AI voice agent worked an unworked lead list for a US painting and renovation company, and what it did and did not prove.",
+    seoTitle: "14 Estimates Booked From Unworked Leads: US Painting Case Study",
+    seoDescription:
+      "An AI voice agent worked a US painting company's unworked lead list: 1,000+ leads, 5,400+ dial attempts, 14 booked estimates. Real numbers, no revenue claims.",
     videoUrl: PLACEHOLDER_VIDEO_URL,
     videoTitle: "US Pro Paint case study walkthrough",
     problem:

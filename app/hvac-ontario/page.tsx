@@ -23,7 +23,11 @@ import {
 } from "@/components/icons";
 
 export const metadata: Metadata = {
-  title: `Missed-Call Software for Ontario HVAC Contractors | ${siteConfig.brandName}`,
+  // Plain string, no manual brand suffix — unlike the homepage, this page is
+  // a child route segment, so the root layout's title.template
+  // ("%s | answer&book") DOES apply here and appends it once. Adding the
+  // brand here too would double it up (confirmed via build output).
+  title: "Missed-Call Software for Ontario HVAC Contractors",
   description:
     "Missed-call recovery, speed-to-lead follow-up, and review automation built for Ontario HVAC installers and service companies — deployed to your own account.",
   alternates: { canonical: "/hvac-ontario" },

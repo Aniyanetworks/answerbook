@@ -7,7 +7,7 @@ import MobileNav from "@/components/MobileNav";
 
 const navLinks = [
   { href: "/", label: "Home" },
-  { href: "/#proof", label: "Proof" },
+  { href: "/proof", label: "Proof" },
   { href: "/blog", label: "Blog" },
 ];
 
@@ -20,11 +20,17 @@ const PAGES_WITH_OWN_GET_STARTED = new Set([
   "/hvac-ontario",
   "/appliance-repair-ontario",
   "/plumbing-ontario",
+  "/proof",
 ]);
+
+// Pages that show the Home/Proof/Blog nav row — kept to just these two
+// (rather than every page) so pages like the niche landing pages or legal
+// pages stay focused on their own single CTA.
+const PAGES_WITH_NAV_LINKS = new Set(["/", "/proof"]);
 
 export default function Header() {
   const pathname = usePathname();
-  const isHome = pathname === "/";
+  const showNavLinks = PAGES_WITH_NAV_LINKS.has(pathname ?? "");
   const ctaHref = PAGES_WITH_OWN_GET_STARTED.has(pathname ?? "")
     ? "#get-started"
     : "/#get-started";
@@ -50,7 +56,7 @@ export default function Header() {
           />
         </Link>
 
-        {isHome && (
+        {showNavLinks && (
           <nav className="hidden items-center gap-6 md:flex">
             {navLinks.map((link) => (
               <Link
@@ -74,7 +80,7 @@ export default function Header() {
         </div>
 
         <MobileNav
-          navLinks={isHome ? navLinks : []}
+          navLinks={showNavLinks ? navLinks : []}
           ctaHref={ctaHref}
           ctaLabel="Get Started"
         />

@@ -6,20 +6,30 @@ import VideoEmbed from "@/components/VideoEmbed";
 import CaseStudyModal from "@/components/CaseStudyModal";
 import { caseStudies } from "@/lib/caseStudies";
 
-// Homepage "Proof" block — a video per case study plus a "Show details"
-// button that opens the full write-up in a modal (CaseStudyModal), rather
-// than an inline expand. Linked from the header nav ("/#proof").
-export default function ProofSection() {
+interface ProofSectionProps {
+  // Home page renders this mid-page under other <h2> sections, so its own
+  // heading is an h2 there; the standalone /proof page renders this as the
+  // page's only heading, so it needs to be an h1 there instead.
+  headingTag?: "h1" | "h2";
+}
+
+// A video per case study plus a "Show details" button that opens the full
+// write-up in a modal (CaseStudyModal), rather than an inline expand. Used
+// on both the home page (components/ProofSection usage in app/page.tsx) and
+// the standalone /proof page (app/proof/page.tsx), which is what the header
+// nav's "Proof" link points to.
+export default function ProofSection({ headingTag = "h2" }: ProofSectionProps) {
   const [openSlug, setOpenSlug] = useState<string | null>(null);
   const activeCaseStudy = caseStudies.find((c) => c.slug === openSlug) ?? null;
+  const Heading = headingTag;
 
   return (
     <section id="proof" className="bg-grid-dark px-4 py-20 sm:px-6">
       <Reveal className="mx-auto max-w-2xl text-center">
         <p className="text-sm font-semibold uppercase tracking-wide text-accent">Proof</p>
-        <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+        <Heading className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
           Real numbers, not promises
-        </h2>
+        </Heading>
         <p className="mt-4 text-lg text-slate-400">
           See the actual call data behind what we build — no names, just the numbers.
         </p>
@@ -49,7 +59,7 @@ export default function ProofSection() {
                 <button
                   type="button"
                   onClick={() => setOpenSlug(cs.slug)}
-                  className="mt-5 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-accent transition-colors hover:text-white"
+                  className="mt-5 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-accent transition-colors hover:text-white cursor-pointer"
                 >
                   Show details
                   <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">

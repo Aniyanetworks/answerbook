@@ -4,41 +4,63 @@ import { ArticleJsonLd } from "@/components/JsonLd";
 import GetStartedSection from "@/components/GetStartedSection";
 import PageGlowBackground from "@/components/PageGlowBackground";
 import VideoEmbed from "@/components/VideoEmbed";
-import { getCaseStudy } from "@/lib/caseStudies";
+import { caseStudies, getCaseStudy } from "@/lib/caseStudies";
 import { siteConfig } from "@/lib/config";
 
-const TITLE = "14 Estimates Booked From Unworked Leads: US Painting Case Study";
-const DESCRIPTION =
-  "An AI voice agent worked a US painting company's unworked lead list: 1,000+ leads, 5,400+ dial attempts, 14 booked estimates. Real numbers, no revenue claims.";
+// One of these per case study in lib/caseStudies.ts — add an entry there and
+// its page, sitemap entry, and metadata all appear automatically.
+export function generateStaticParams() {
+  return caseStudies.map((cs) => ({ slug: cs.slug }));
+}
 
-export const metadata: Metadata = {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const caseStudy = getCaseStudy(slug);
+  if (!caseStudy) return {};
+
   // Plain string, no manual brand suffix — the root layout's title.template
   // ("%s | answer&book") appends it once. Adding the brand here too would
   // double it up.
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: "/case-study/us-pro-paint" },
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    url: `${siteConfig.url}/case-study/us-pro-paint`,
-    type: "article",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: TITLE,
-    description: DESCRIPTION,
-  },
-};
+  const title = caseStudy.seoTitle ?? caseStudy.title;
+  const description = caseStudy.seoDescription ?? caseStudy.subhead;
 
-export default function UsProPaintCaseStudyPage() {
-  const caseStudy = getCaseStudy("us-pro-paint");
+  return {
+    title,
+    description,
+    alternates: { canonical: `/case-study/${slug}` },
+    openGraph: {
+      title,
+      description,
+      url: `${siteConfig.url}/case-study/${slug}`,
+      type: "article",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+    },
+  };
+}
+
+export default async function CaseStudyPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const caseStudy = getCaseStudy(slug);
   if (!caseStudy) notFound();
+
+  const description = caseStudy.seoDescription ?? caseStudy.subhead;
 
   return (
     <>
       <PageGlowBackground />
-      <ArticleJsonLd headline={caseStudy.title} description={DESCRIPTION} path="/case-study/us-pro-paint" />
+      <ArticleJsonLd headline={caseStudy.title} description={description} path={`/case-study/${slug}`} />
 
       <section className="bg-grid-dark relative -mt-28 overflow-hidden">
         <article className="relative mx-auto max-w-3xl px-4 pb-20 pt-36 sm:px-6 sm:pt-44">
