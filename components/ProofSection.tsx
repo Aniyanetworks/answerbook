@@ -63,13 +63,13 @@ export default function ProofSection({ headingTag = "h2", linkToPage = false }: 
                 {linkToPage ? (
                   <Link
                     href={`/case-study/${cs.slug}`}
-                    className="mt-5 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-accent transition-colors hover:text-white"
+                    className="mt-5 inline-flex w-fit items-center gap-1.5 self-end text-sm font-semibold text-accent transition-colors hover:text-white"
                   >
                     Show details
                     <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                       <path
                         fillRule="evenodd"
-                        d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                        d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z"
                         clipRule="evenodd"
                       />
                     </svg>
@@ -78,13 +78,13 @@ export default function ProofSection({ headingTag = "h2", linkToPage = false }: 
                   <button
                     type="button"
                     onClick={() => setOpenSlug(cs.slug)}
-                    className="mt-5 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-accent transition-colors hover:text-white cursor-pointer"
+                    className="mt-5 inline-flex w-fit items-center gap-1.5 self-end text-sm font-semibold text-accent transition-colors hover:text-white cursor-pointer"
                   >
                     Show details
                     <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                       <path
                         fillRule="evenodd"
-                        d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                        d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z"
                         clipRule="evenodd"
                       />
                     </svg>
