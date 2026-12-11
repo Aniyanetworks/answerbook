@@ -29,7 +29,7 @@ export default function ProofPage() {
   return (
     <>
       <PageGlowBackground />
-      <ProofSection headingTag="h1" />
+      <ProofSection headingTag="h1" linkToPage />
 
       <GetStartedSection
         heading="Get started today"

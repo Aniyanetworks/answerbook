@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Reveal, RevealGroup, RevealItem } from "@/components/Reveal";
 import VideoEmbed from "@/components/VideoEmbed";
 import CaseStudyModal from "@/components/CaseStudyModal";
@@ -11,14 +12,17 @@ interface ProofSectionProps {
   // heading is an h2 there; the standalone /proof page renders this as the
   // page's only heading, so it needs to be an h1 there instead.
   headingTag?: "h1" | "h2";
+  // Home page keeps "Show details" as a modal (quick in-context preview).
+  // The standalone /proof page instead links to the case study's own
+  // indexable page (/case-study/[slug]), since that's the real SEO page.
+  linkToPage?: boolean;
 }
 
-// A video per case study plus a "Show details" button that opens the full
-// write-up in a modal (CaseStudyModal), rather than an inline expand. Used
-// on both the home page (components/ProofSection usage in app/page.tsx) and
-// the standalone /proof page (app/proof/page.tsx), which is what the header
-// nav's "Proof" link points to.
-export default function ProofSection({ headingTag = "h2" }: ProofSectionProps) {
+// A video per case study plus a "Show details" control. On the home page
+// (app/page.tsx) it opens the full write-up in a modal (CaseStudyModal).
+// On the standalone /proof page (app/proof/page.tsx, linkToPage) it links
+// to that case study's own page at /case-study/[slug] instead.
+export default function ProofSection({ headingTag = "h2", linkToPage = false }: ProofSectionProps) {
   const [openSlug, setOpenSlug] = useState<string | null>(null);
   const activeCaseStudy = caseStudies.find((c) => c.slug === openSlug) ?? null;
   const Heading = headingTag;
@@ -56,27 +60,43 @@ export default function ProofSection({ headingTag = "h2" }: ProofSectionProps) {
                 </div>
                 <h3 className="mt-3 text-lg font-semibold text-white">{cs.title}</h3>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-400">{cs.subhead}</p>
-                <button
-                  type="button"
-                  onClick={() => setOpenSlug(cs.slug)}
-                  className="mt-5 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-accent transition-colors hover:text-white cursor-pointer"
-                >
-                  Show details
-                  <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                    <path
-                      fillRule="evenodd"
-                      d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
-                      clipRule="evenodd"
-                    />
-                  </svg>
-                </button>
+                {linkToPage ? (
+                  <Link
+                    href={`/case-study/${cs.slug}`}
+                    className="mt-5 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-accent transition-colors hover:text-white"
+                  >
+                    Show details
+                    <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path
+                        fillRule="evenodd"
+                        d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                        clipRule="evenodd"
+                      />
+                    </svg>
+                  </Link>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setOpenSlug(cs.slug)}
+                    className="mt-5 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-accent transition-colors hover:text-white cursor-pointer"
+                  >
+                    Show details
+                    <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path
+                        fillRule="evenodd"
+                        d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                        clipRule="evenodd"
+                      />
+                    </svg>
+                  </button>
+                )}
               </div>
             </div>
           </RevealItem>
         ))}
       </RevealGroup>
 
-      {activeCaseStudy && (
+      {!linkToPage && activeCaseStudy && (
         <CaseStudyModal
           caseStudy={activeCaseStudy}
           open={!!openSlug}
