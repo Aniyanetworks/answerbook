@@ -85,14 +85,14 @@ export default function CaseStudyModal({ caseStudy, open, onClose }: CaseStudyMo
               <div className="mt-8 space-y-6 text-base leading-relaxed text-slate-300">
                 <section>
                   <h3 className="text-sm font-semibold uppercase tracking-wide text-accent">
-                    The problem
+                    {caseStudy.problemHeading ?? "The problem"}
                   </h3>
                   <p className="mt-2">{caseStudy.problem}</p>
                 </section>
 
                 <section>
                   <h3 className="text-sm font-semibold uppercase tracking-wide text-accent">
-                    What the agent did
+                    {caseStudy.whatWeDidHeading ?? "What the agent did"}
                   </h3>
                   <p className="mt-2">{caseStudy.whatAgentDid.intro}</p>
                   <ul className="mt-2 list-disc space-y-1.5 pl-5">
@@ -107,12 +107,14 @@ export default function CaseStudyModal({ caseStudy, open, onClose }: CaseStudyMo
                     {caseStudy.result.heading}
                   </h3>
                   <p className="mt-2">{caseStudy.result.intro}</p>
-                  <ul className="mt-2 list-disc space-y-1.5 pl-5">
-                    {caseStudy.result.projects.map((project) => (
-                      <li key={project}>{project}</li>
-                    ))}
-                  </ul>
-                  <p className="mt-2">{caseStudy.result.closing}</p>
+                  {caseStudy.result.projects.length > 0 && (
+                    <ul className="mt-2 list-disc space-y-1.5 pl-5">
+                      {caseStudy.result.projects.map((project) => (
+                        <li key={project}>{project}</li>
+                      ))}
+                    </ul>
+                  )}
+                  {caseStudy.result.closing && <p className="mt-2">{caseStudy.result.closing}</p>}
                 </section>
 
                 <section>
@@ -124,7 +126,7 @@ export default function CaseStudyModal({ caseStudy, open, onClose }: CaseStudyMo
 
                 <section>
                   <h3 className="text-sm font-semibold uppercase tracking-wide text-accent">
-                    If you run HVAC, plumbing or roofing
+                    {caseStudy.otherTradesHeading ?? "If you run HVAC, plumbing or roofing"}
                   </h3>
                   <p className="mt-2">{caseStudy.ifYouRunOtherTrades}</p>
                 </section>

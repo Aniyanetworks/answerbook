@@ -37,6 +37,19 @@ export default function Footer() {
               Missed-call recovery, speed-to-lead follow-up, and review
               automation for Ontario home-service contractors.
             </p>
+            {siteConfig.social.youtube && (
+              <a
+                href={siteConfig.social.youtube}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="answer&book on YouTube"
+                className="mt-4 inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-400 transition-colors hover:text-accent"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.5 12 3.5 12 3.5s-7.505 0-9.376.55A3.017 3.017 0 00.502 6.186 31.5 31.5 0 000 12a31.5 31.5 0 00.502 5.814 3.016 3.016 0 002.122 2.136C4.495 20.5 12 20.5 12 20.5s7.505 0 9.376-.55a3.016 3.016 0 002.122-2.136A31.5 31.5 0 0024 12a31.5 31.5 0 00-.502-5.814zM9.75 15.568V8.432L15.818 12 9.75 15.568z" />
+                </svg>
+              </a>
+            )}
             <p className="mt-3 text-[15px] text-slate-500">
               {siteConfig.brandName} is a product of{" "}
               <a

@@ -1,6 +1,8 @@
 import { siteConfig } from "@/lib/config";
 
 export function OrganizationJsonLd() {
+  const sameAs = Object.values(siteConfig.social).filter(Boolean);
+
   const data = {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -10,6 +12,7 @@ export function OrganizationJsonLd() {
     telephone: siteConfig.contact.phone,
     description:
       "Automation software for Ontario home-service trade contractors — missed-call recovery, speed-to-lead follow-up, appointment reminders, review requests, and pipeline management.",
+    ...(sameAs.length > 0 && { sameAs }),
   };
 
   return (

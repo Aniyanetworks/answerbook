@@ -85,12 +85,16 @@ export default async function CaseStudyPage({
 
           <div className="mt-10 space-y-8 text-base leading-relaxed text-slate-300">
             <section>
-              <h2 className="text-xl font-semibold text-white">The problem</h2>
+              <h2 className="text-xl font-semibold text-white">
+                {caseStudy.problemHeading ?? "The problem"}
+              </h2>
               <p className="mt-3">{caseStudy.problem}</p>
             </section>
 
             <section>
-              <h2 className="text-xl font-semibold text-white">What the agent did</h2>
+              <h2 className="text-xl font-semibold text-white">
+                {caseStudy.whatWeDidHeading ?? "What the agent did"}
+              </h2>
               <p className="mt-3">{caseStudy.whatAgentDid.intro}</p>
               <ul className="mt-3 list-disc space-y-2 pl-5">
                 {caseStudy.whatAgentDid.stats.map((stat) => (
@@ -102,12 +106,14 @@ export default async function CaseStudyPage({
             <section>
               <h2 className="text-xl font-semibold text-white">{caseStudy.result.heading}</h2>
               <p className="mt-3">{caseStudy.result.intro}</p>
-              <ul className="mt-3 list-disc space-y-2 pl-5">
-                {caseStudy.result.projects.map((project) => (
-                  <li key={project}>{project}</li>
-                ))}
-              </ul>
-              <p className="mt-3">{caseStudy.result.closing}</p>
+              {caseStudy.result.projects.length > 0 && (
+                <ul className="mt-3 list-disc space-y-2 pl-5">
+                  {caseStudy.result.projects.map((project) => (
+                    <li key={project}>{project}</li>
+                  ))}
+                </ul>
+              )}
+              {caseStudy.result.closing && <p className="mt-3">{caseStudy.result.closing}</p>}
             </section>
 
             <section>
@@ -116,7 +122,9 @@ export default async function CaseStudyPage({
             </section>
 
             <section>
-              <h2 className="text-xl font-semibold text-white">If you run HVAC, plumbing or roofing</h2>
+              <h2 className="text-xl font-semibold text-white">
+                {caseStudy.otherTradesHeading ?? "If you run HVAC, plumbing or roofing"}
+              </h2>
               <p className="mt-3">{caseStudy.ifYouRunOtherTrades}</p>
             </section>
 

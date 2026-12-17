@@ -16,7 +16,13 @@ export interface CaseStudy {
   // (.../file/d/<id>/...), or direct video file URL — see VideoEmbed.
   videoUrl: string;
   videoTitle: string;
+  // Section headings below default to the original "AI voice agent, call
+  // recovery" case study's wording when omitted, so us-pro-paint needs no
+  // changes. A differently-shaped case study (not an agent placing calls,
+  // not trades-specific) can override them.
+  problemHeading?: string; // default "The problem"
   problem: string;
+  whatWeDidHeading?: string; // default "What the agent did"
   whatAgentDid: {
     intro: string;
     stats: string[];
@@ -24,18 +30,17 @@ export interface CaseStudy {
   result: {
     heading: string;
     intro: string;
+    // Both optional in practice — leave projects: [] and closing: "" when a
+    // case study has no itemized list or no closing line (see templates,
+    // which skip rendering them when empty).
     projects: string[];
     closing: string;
   };
   whatThisDoesNotShow: string;
+  otherTradesHeading?: string; // default "If you run HVAC, plumbing or roofing"
   ifYouRunOtherTrades: string;
   seeProof: string;
 }
-
-// Placeholder — the real walkthrough recording hasn't been made yet. Swap
-// for the final YouTube link, a Google Drive share link, or a direct video
-// file URL once it exists; VideoEmbed resolves any of those automatically.
-const PLACEHOLDER_VIDEO_URL = "https://www.youtube.com/watch?v=EBg0Buy1hHw";
 
 export const caseStudies: CaseStudy[] = [
   {
@@ -47,8 +52,8 @@ export const caseStudies: CaseStudy[] = [
     seoTitle: "14 Estimates Booked From Unworked Leads: US Painting Case Study",
     seoDescription:
       "An AI voice agent worked a US painting company's unworked lead list: 1,000+ leads, 5,400+ dial attempts, 14 booked estimates. Real numbers, no revenue claims.",
-    videoUrl: PLACEHOLDER_VIDEO_URL,
-    videoTitle: "US Pro Paint case study walkthrough",
+    videoUrl: "https://youtu.be/SVE64RMLeBY",
+    videoTitle: "AI Voice Agent for Home Services: 14 Booked Estimates From an Unworked Lead List",
     problem:
       "US Pro Paint & Renovation is a painting and renovation contractor in Massachusetts. Like most trades businesses, it had a list of leads nobody was working. It was busy season, and follow-up on older leads kept slipping. That list was full of people who had already asked for a quote, and then nobody called back.",
     whatAgentDid: {
@@ -80,6 +85,43 @@ export const caseStudies: CaseStudy[] = [
       "This client is a painting and renovation company, not HVAC. The problem is the same missed-lead problem every trades business has: old quote lists, missed calls, requests nobody followed up on.",
     seeProof:
       "We'll show you the call log and play you the actual recordings, with customer details removed.",
+  },
+  {
+    slug: "review-requests",
+    tags: ["Review Requests", "Google Reviews", "Customer Follow-Up"],
+    title: "Automatic review requests after every checkout",
+    subhead:
+      "A customer pays, and about a minute later gets a text and an email asking them to rate the visit — with safeguards so nobody gets asked twice, and checkout lines that aren't visits get skipped.",
+    seoTitle: "Automatic Review Requests After Every Checkout: Case Study",
+    seoDescription:
+      "See how an automated flow sends a review request about a minute after each payment, routes happy and unhappy customers differently, and skips checkout lines that aren't visits.",
+    videoUrl: "https://youtu.be/xs0yobMfi1U",
+    videoTitle: "Automatic Review Requests After Every Checkout: How It Works",
+    problem:
+      "Review requests usually go out blind. Every checkout line gets treated the same, whether it was an actual visit or something like a card fee, and a customer who had a bad experience gets pushed straight toward a public review with no chance to flag the problem first.",
+    whatWeDidHeading: "What we built",
+    whatAgentDid: {
+      intro: "We built an automated review-request flow that triggers directly off each payment:",
+      stats: [
+        "A text and email go out about a minute after the customer pays, asking them to rate the visit",
+        "A happy rating gets a direct link to leave a Google review",
+        "A bad rating sends an apology to the customer, and alerts the owner by text and email with a follow-up task — not a public review request",
+        "Each customer is asked only once, and checkout lines that aren't visits, like card fees, are skipped",
+      ],
+    },
+    result: {
+      heading: "The outcome",
+      intro:
+        "This has been tested on real checkouts: correctly skipping non-visit charges, asking each customer once, and routing happy and unhappy ratings differently.",
+      projects: [],
+      closing: "",
+    },
+    whatThisDoesNotShow:
+      "This shows the review-request flow working correctly on real checkouts: correct timing, correct routing, and non-visit charges skipped. It does not show a count of five-star reviews, revenue, or ranking changes, because we aren't claiming those numbers here.",
+    otherTradesHeading: "Works for any checkout-based business",
+    ifYouRunOtherTrades:
+      "This isn't specific to one trade. Any business that checks customers out — a salon, a shop, a clinic, a contractor — can run the same pattern: trigger off the payment, skip non-visit charges, and route unhappy customers to the owner instead of a public review.",
+    seeProof: "We'll show you the actual message flow and the safeguards in action.",
   },
 ];
 
