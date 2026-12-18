@@ -33,14 +33,10 @@ export const siteConfig = {
   contact: {
     phone: publicEnv(process.env.NEXT_PUBLIC_CONTACT_PHONE, "(437) 777-8844"),
     email: publicEnv(process.env.NEXT_PUBLIC_CONTACT_EMAIL, "connect@answerandbook.ca"),
-    // Full single-line address, used for display (footer, contact cards,
-    // legal pages).
-    addressLine: publicEnv(
-      process.env.NEXT_PUBLIC_BUSINESS_ADDRESS,
-      "40 Anglerock Drive, Cambridge, Ontario N1T 1L8, Canada",
-    ),
-    // Split out for LocalBusiness structured data, which expects each part
-    // of a PostalAddress as its own field rather than one combined string.
+    // Not displayed anywhere (by request) — only used in LocalBusiness
+    // JSON-LD (components/JsonLd.tsx), which is invisible to site visitors.
+    // Split into parts because PostalAddress structured data expects each
+    // piece as its own field rather than one combined string.
     addressStreet: publicEnv(process.env.NEXT_PUBLIC_BUSINESS_STREET, "40 Anglerock Drive"),
     addressCity: publicEnv(process.env.NEXT_PUBLIC_BUSINESS_CITY, "Cambridge"),
     addressPostalCode: publicEnv(process.env.NEXT_PUBLIC_BUSINESS_POSTAL_CODE, "N1T 1L8"),

@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import GHLFormEmbed from "@/components/GHLFormEmbed";
 import { Reveal } from "@/components/Reveal";
-import { PhoneIcon, MailIcon, PinIcon } from "@/components/icons";
+import { PhoneIcon, MailIcon } from "@/components/icons";
 import { fadeUp, staggerContainer, viewportOnce } from "@/lib/motion";
 import { siteConfig } from "@/lib/config";
 import { trackClickToCall } from "@/lib/track";
@@ -124,23 +124,6 @@ export default function GetStartedSection({
                 </span>
               </span>
             </motion.a>
-
-            <motion.div
-              variants={fadeUp}
-              className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-4 backdrop-blur-xl"
-            >
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent/15 text-accent">
-                <PinIcon width={18} height={18} />
-              </span>
-              <span>
-                <span className="block text-xs font-semibold uppercase tracking-wide text-slate-400">
-                  Based in
-                </span>
-                <span className="block break-words text-base font-medium text-white sm:text-sm">
-                  {siteConfig.contact.addressLine}
-                </span>
-              </span>
-            </motion.div>
           </motion.div>
         </Reveal>
       </div>

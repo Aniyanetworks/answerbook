@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: "Terms and Conditions",
   description: `Terms and conditions for ${siteConfig.brandName}.`,
   alternates: { canonical: "/terms" },
+  openGraph: { url: `${siteConfig.url}/terms` },
 };
 
 function Callout({ title, children }: { title?: string; children: React.ReactNode }) {
@@ -234,9 +235,6 @@ export default function TermsPage() {
                   <span className="font-semibold text-white">Phone:</span>{" "}
                   {siteConfig.contact.phone}
                 </p>
-                <p className="mt-3 font-semibold text-white">Address:</p>
-                <p>Aniya Network Solutions Inc.</p>
-                <p>{siteConfig.contact.addressLine}</p>
               </Callout>
             </div>
           </section>

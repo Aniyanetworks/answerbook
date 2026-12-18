@@ -10,17 +10,6 @@ import { siteConfig } from "@/lib/config";
 // source of truth. Keep this in sync with that constant by hand.
 export const revalidate = 300;
 
-export const metadata: Metadata = {
-  title: "Blog",
-  description:
-    "Tips and insights for Ontario home-service contractors on lead follow-up, missed-call recovery, and growing a service business.",
-  alternates: { canonical: "/blog" },
-  openGraph: {
-    title: `Blog | ${siteConfig.brandName}`,
-    url: `${siteConfig.url}/blog`,
-  },
-};
-
 // Placeholder post shown only when Supabase returns zero published posts
 // (e.g. NEXT_PUBLIC_SUPABASE_URL/ANON_KEY aren't configured yet, or nothing
 // has been published), so the page isn't empty in dev.
@@ -33,6 +22,27 @@ const placeholderPost: BlogPost = {
   publishedAt: new Date().toISOString(),
   author: siteConfig.brandName,
 };
+
+// generateMetadata (not a static `metadata` export) because noindex has to
+// depend on whether real posts exist — a static export can't see that.
+export async function generateMetadata(): Promise<Metadata> {
+  const posts = await getPosts();
+  const isEmpty = posts.length === 0;
+
+  return {
+    title: "Blog",
+    description:
+      "Tips and insights for Ontario home-service contractors on lead follow-up, missed-call recovery, and growing a service business.",
+    alternates: { canonical: "/blog" },
+    openGraph: {
+      title: `Blog | ${siteConfig.brandName}`,
+      url: `${siteConfig.url}/blog`,
+    },
+    // No real posts yet — this page is just a placeholder, so keep it out
+    // of the index until there's actual content to rank.
+    ...(isEmpty && { robots: { index: false, follow: true } }),
+  };
+}
 
 export default async function BlogIndexPage() {
   const posts = await getPosts();

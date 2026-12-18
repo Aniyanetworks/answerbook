@@ -39,6 +39,7 @@ export async function generateMetadata({
 
   const title = post.seoTitle ?? post.title;
   const description = post.seoDescription ?? post.excerpt;
+  const isPlaceholder = post === placeholderPost;
 
   return {
     title,
@@ -52,6 +53,9 @@ export async function generateMetadata({
       publishedTime: post.publishedAt,
       images: post.coverImage ? [post.coverImage] : undefined,
     },
+    // Real post not found and this is the "welcome" placeholder fallback —
+    // keep it out of the index, there's no real content here to rank.
+    ...(isPlaceholder && { robots: { index: false, follow: true } }),
   };
 }
 
